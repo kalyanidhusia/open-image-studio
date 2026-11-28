@@ -14,6 +14,25 @@ python app.py                 # opens http://127.0.0.1:7860
 
 > Full step-by-step setup for Windows, macOS and Linux: **[docs/INSTALL.md](docs/INSTALL.md)**
 
+## Example
+
+<p align="center">
+  <img src="docs/assets/example-fox-cafe.jpg" alt="A photorealistic red fox reading a newspaper in a sunlit Paris cafe" width="360">
+</p>
+
+Made locally with this repo on a single GPU, at no cost. You can reproduce it exactly:
+
+```bash
+python generate.py "A red fox reading a newspaper in a sunlit Paris cafe, morning light" \
+  --model z-image-turbo --style photoreal --aspect "9:16 phone / story" --seed 294532212
+```
+
+| Model | Style | Size | Steps | Guidance | Seed |
+|---|---|---|---|---|---|
+| Z-Image-Turbo (Apache-2.0) | photoreal | 768 x 1344 | 9 | 0.0 | 294532212 |
+
+Every image you make stores these settings inside the PNG, so any result can be recreated or shared.
+
 ---
 
 ## Why this repo
