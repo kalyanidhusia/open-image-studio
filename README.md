@@ -1,131 +1,144 @@
-# Open Image Studio
 
-**Free, private, ChatGPT-style image generation on your own computer.**
-No subscription, no API keys, no uploads. It uses the best open-weight models
-(Z-Image-Turbo, FLUX.2 [klein], Qwen-Image, FLUX.1, SDXL) through Hugging Face `diffusers`,
-in a simple web UI, a command-line tool and a Jupyter notebook.
+# ai-twin — clone your own voice and face for $0
 
-```
-conda env create -f environment.yml
-conda activate open-image-studio
-python scripts/doctor.py      # checks your GPU and setup
-python app.py                 # opens http://127.0.0.1:7860
-```
+Build a bilingual (English + Hindi) AI twin of yourself with open-source tools,
+on your own machine. No subscriptions, no uploads of your voice or face to
+anyone's cloud. This repo is both a working pipeline and a journey log — the
+dead ends are documented on purpose, in [docs/JOURNEY.md](docs/JOURNEY.md).
 
-> Full step-by-step setup for Windows, macOS and Linux: **[docs/INSTALL.md](docs/INSTALL.md)**
+**Status:** voice cloning works · avatar lip-sync works (tuned via a
+`bbox_shift` sweep) · full bilingual pilot videos in progress.
 
-## Example
+## See it in action
 
-<p align="center">
-  <img src="docs/assets/example-fox-cafe.jpg" alt="A photorealistic red fox reading a newspaper in a sunlit Paris cafe" width="360">
-</p>
 
-Made locally with this repo on a single GPU, at no cost. You can reproduce it exactly:
+<!--
+  HOW TO FILL THIS IN — without ever committing a video/audio file to git:
+  1. Edit this file on github.com (pencil icon).
+  2. Drag a short clip into the editor (free-plan limit: 10MB — trim/compress
+     each clip to a few seconds for this table; the full videos can live
+     elsewhere, e.g. an unlisted YouTube link).
+  3. GitHub uploads it to its own asset host and inserts a link that looks like
+     https://user-images.githubusercontent.com/<id>/<name>.mp4 (or
+     https://github.com/user-attachments/assets/<id>).
+  4. Copy that URL into the matching src= below, then replace this comment.
+  The file never enters git history this way — it's hosted by GitHub's asset
+  CDN, not tracked as a repo blob. Same privacy rule as everywhere else in
+  this repo: the clip is still becoming public the moment you upload it, so
+  only do this with footage/audio you're fine sharing.
+-->
 
+
+
+<table>
+<tr>
+<th>Base video</th>
+<th>AI twin — human</th>
+<th>AI twin — toon</th>
+</tr>
+<tr>
+<td><video src="https://github.com/user-attachments/assets/4c2e3731-9b3d-476c-bd8d-665b5b5613b9" controls width="260" height="462"></video></td>
+<td><video src="https://github.com/user-attachments/assets/085ba370-8a09-4067-b3a1-31053372e6b4" controls width="260" height="462"></video></td>
+<td><video src="https://github.com/user-attachments/assets/6bbce3db-d367-4535-ac81-2ef5cd20a629" controls width="260" height="462"></video></td>
+</tr>
+<tr>
+<td>Real footage, unmodified</td>
+<td>MuseTalk lip-sync on real footage + Chatterbox-cloned voice</td>
+<td>Same pipeline on a stylized portrait — no real face, same cloned voice</td>
+</tr>
+</table>
+
+*If the table doesn't render a player for you, GitHub's HTML sanitizer can be
+inconsistent inside tables — fall back to three separate `<video>` blocks
+stacked vertically instead.*
+
+## What you need
+- A Mac (Apple Silicon) or Linux machine — or any machine plus a free GPU
+  (a research platform like NRP, or Colab if you don't mind the quota limits)
+- ~5 minutes of clean recordings of your own voice (phone voice memos are fine);
+  include a sample in each language you want the twin to speak
+- One short video of yourself (a few seconds, steady framing, decent light)
+  for the avatar step
+- conda (Miniconda/Miniforge)
+
+## Quick start — voice
 ```bash
-python generate.py "A red fox reading a newspaper in a sunlit Paris cafe, morning light" \
-  --model z-image-turbo --style photoreal --aspect "9:16 phone / story" --seed 294532212
+# 1. prep env (audio cleanup tools)
+conda env create -f environment.yml
+
+# 2. voice env — the CONDA_SUBDIR prefix is REQUIRED on Apple Silicon if your
+#    conda is the Intel build (check: `uname -m` vs `python -c "import platform; print(platform.machine())"`)
+CONDA_SUBDIR=osx-arm64 conda env create -f environment-voice.yml
+conda activate ai-twin-voice
+conda config --env --set subdir osx-arm64
+
+# 3. clean your recordings into training-ready WAVs
+./scripts/prepare_audio.sh my_recording.m4a prepared/voice/my_sample.wav
+
+# 4. run the notebook
+jupyter lab   # open colab/local_voice_clone.ipynb, Run All
 ```
 
-| Model | Style | Size | Steps | Guidance | Seed |
-|---|---|---|---|---|---|
-| Z-Image-Turbo (Apache-2.0) | photoreal | 768 x 1344 | 9 | 0.0 | 294532212 |
+## Quick start — avatar (lip-synced video)
+```bash
+# one-time setup (~30-60 min on Apple Silicon — one dependency compiles from
+# source; that's expected, not a failure. Details: docs/JOURNEY.md)
+CONDA_SUBDIR=osx-arm64 conda create -n ai-twin-avatar python=3.10 ffmpeg -c conda-forge
+conda activate ai-twin-avatar
+conda config --env --set subdir osx-arm64
+cd avatar && ./setup_avatar_mac.sh
 
-Every image you make stores these settings inside the PNG, so any result can be recreated or shared.
+# render: your base video + a cloned-voice WAV -> lip-synced video
+caffeinate -i ./run_avatar_mac.sh your_video.mp4 your_cloned_audio.wav twin_v1 -5
+# -5 is the bbox_shift value that worked best in our own testing (default is 0);
+# if your footage differs, the run prints a suggested range to try instead.
+```
 
----
-
-## Why this repo
-
-| | Open Image Studio | Hosted image apps |
+## The stack (all free)
+| Piece | Tool | License |
 |---|---|---|
-| Cost | Free after setup | Subscription or per-image |
-| Privacy | Prompts and images never leave your machine | Sent to a server |
-| Reproducible | Every PNG stores its prompt, seed and settings | Rarely |
-| Models | Swap between 7 open models, add your own in one YAML block | Fixed |
+| Voice clone (23 languages incl. Hindi) | [Chatterbox Multilingual](https://github.com/resemble-ai/chatterbox) (Resemble AI) | MIT (models included) |
+| Lip-synced avatar | [MuseTalk](https://github.com/TMElyralab/MuseTalk) (TMElyralab) | MIT code; models usable commercially |
+| Audio/video prep | ffmpeg | LGPL/GPL |
+| Subtitles (coming) | Whisper | MIT |
 
-## Which model should I use?
+Strengths and weaknesses we actually hit for each (not marketing copy —
+field notes): [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md)
 
-| Your hardware | Start with | Why |
-|---|---|---|
-| NVIDIA 16 GB+ (4080, 4090, 3090, A-series) | `z-image-turbo` | Best quality for its speed, photoreal, good text |
-| NVIDIA 12-16 GB (3060 12GB, 4070) | `flux2-klein-4b` | ~13 GB, 4 steps, very fast |
-| NVIDIA 8 GB | `sdxl` (or the above with offload) | Fits fully; huge ecosystem |
-| NVIDIA 4-6 GB | `sd15`, or `sdxl` with `sequential_offload` | Works, slower |
-| Apple Silicon 16 GB+ | `sdxl`, `flux2-klein-4b` | MPS backend, unified memory |
-| Posters, signs, infographics | `qwen-image` | Best text rendering (needs 24 GB+ or offload) |
-| CPU only | `sd15` | Works, but expect minutes per image |
-
-`python scripts/doctor.py` tells you which models fit on your GPU. Bigger models still run on
-smaller GPUs through CPU offload, just slower. Details and licenses: **[docs/MODELS.md](docs/MODELS.md)**.
-
-## Features
-
-- **Web UI** (Gradio): model picker with license and VRAM info, 11 style presets, 8 aspect ratios,
-  seed control, batches, memory modes. Run `python app.py --listen` to use it from your phone on the same Wi-Fi.
-- **CLI**: `python generate.py "prompt" -m sdxl -s cinematic -n 4`, or batch a whole `--prompts-file`.
-- **Notebook**: `notebooks/quickstart.ipynb` for local Jupyter, with seed grids and side-by-side model comparison.
-- **Automatic memory handling**: picks CUDA, Apple MPS or CPU, and full-GPU, model-offload or sequential-offload
-  based on your VRAM. VAE tiling and slicing are on by default.
-- **Reproducibility**: settings are embedded in each PNG (`read_png_settings()`) and logged to `outputs/history.jsonl`.
-- **Conda-only environment** (conda-forge), plus a Dockerfile for GPU servers.
-
-## Getting the best images
-
-1. Describe **subject, setting, lighting, camera or medium, mood**, in that order.
-2. Pick a **style preset** rather than piling on "masterpiece, 8k" tags.
-3. Generate **4 images**, keep the best **seed**, then change one thing at a time.
-4. For text in images, put the exact words in quotes and use `qwen-image` or `z-image-turbo`.
-
-More: **[docs/PROMPTING.md](docs/PROMPTING.md)**
-
-## Project layout
-
+## Repo layout
 ```
-app.py                  web UI
-generate.py             command line
-studio/engine.py        loading, memory management, generation, metadata
-configs/models.yaml     model registry (add models here)
-configs/styles.yaml     style presets (add styles here)
-scripts/doctor.py       environment and hardware check
-notebooks/quickstart.ipynb
-docs/                   install, models and licenses, prompting, troubleshooting, publishing
-Dockerfile              GPU container
+ai-twin/
+├── colab/        # voice-clone notebooks — run locally in Jupyter, not Colab
+│                 #   (name is a holdover from the very first attempt;
+│                 #    see docs/JOURNEY.md)
+├── avatar/       # MuseTalk setup + render scripts for macOS (CPU)
+├── scripts/      # audio/video prep utilities
+├── docs/JOURNEY.md        # the full build log — dead ends included, dated
+├── ACKNOWLEDGMENTS.md     # every upstream project this depends on, credited honestly
+├── environment.yml        # prep env (conda)
+└── environment-voice.yml  # voice-clone env (conda)
 ```
+MuseTalk itself is cloned by `setup_avatar_mac.sh`, not vendored in this repo.
 
-## Add your own model
+## Ethics, non-negotiable
+- Clone **only your own voice and face**, or with the explicit, informed
+  consent of the person being cloned.
+- Keep your raw samples, generated audio, and source footage private — they
+  are biometric identity, cloned audio included. This repo's `.gitignore`
+  blocks all of that from ever being committed; keep it that way, including
+  in the demo clips above (they're hosted outside git on purpose — see the
+  comment in that section).
+- Chatterbox watermarks its voice output (Resemble Perth) — leave that on.
 
-Any `diffusers`-compatible text-to-image repo on Hugging Face works. Append to `configs/models.yaml`:
+## Giving back
+Bugs found while building this get reported upstream, not just worked around
+locally — e.g. [MuseTalk #427](https://github.com/TMElyralab/MuseTalk/issues/427).
+More context on each dependency's rough edges: [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md).
 
-```yaml
-  my-model:
-    name: "My favourite fine-tune"
-    repo: someone/some-sdxl-finetune
-    pipeline_class: StableDiffusionXLPipeline
-    license: check-the-model-card
-    commercial_use: false
-    gated: false
-    vram_gb: 8
-    steps: 30
-    guidance: 6.0
-    guidance_param: guidance_scale
-    supports_negative: true
-    base_resolution: 1024
-    dtype: float16
-```
+## License
+This repo has no `LICENSE` file yet — add one before calling it done (MIT
+would keep it in the spirit of everything it depends on). Upstream project
+licenses are listed in [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md).
 
-## Licenses and responsible use
-
-- The **code** in this repository is MIT licensed (see `LICENSE`).
-- **Model weights have their own licenses.** Most models listed here allow commercial use
-  (Apache-2.0 or OpenRAIL). `flux1-dev` is **non-commercial**. Always read the model card.
-- Do not use this to create deceptive images of real people, non-consensual imagery, or anything
-  illegal. Each model's acceptable-use terms apply.
-
-## Credits
-
-Built on [Hugging Face diffusers](https://github.com/huggingface/diffusers) and [Gradio](https://gradio.app),
-with models from Tongyi-MAI, Black Forest Labs, Qwen and Stability AI.
-
-Maintained by **Kalyani Dhusia** ([@kalyanidhusia](https://github.com/kalyanidhusia)). Issues and PRs welcome.
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+## Journey log
+Every step, fix, and dead end, dated: [docs/JOURNEY.md](docs/JOURNEY.md)

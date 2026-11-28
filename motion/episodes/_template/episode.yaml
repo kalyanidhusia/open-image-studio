@@ -1,0 +1,22 @@
+# Copy of this folder = a new episode. Created by: python motion/new_episode.py <name>
+id: template
+title:
+  en: "My concept in one minute"
+  hi: "एक मिनट में मेरी अवधारणा"
+languages: [en, hi]
+
+scenes:
+  - id: s01_example
+    script: scenes/s01_example.R
+    narration:                       # one item per sentence; also used for captions
+      en:
+        - "Here is a distribution of measurements."
+        - "Watch what happens when the sample size grows."
+      hi:
+        - "यह मापों का एक वितरण है।"
+        - "देखिए, नमूने का आकार बढ़ने पर क्या होता है।"
+    # on-screen strings. title + subtitle go in the header zone automatically (static, max 2 lines each);
+    # everything else is passed to the R scene as txt$...
+    text:
+      en: {title: "Sample size matters", subtitle: "Bigger samples look more like the true curve", x: "value"}
+      hi: {title: "नमूने का आकार मायने रखता है", subtitle: "बड़े नमूने असली वक्र जैसे दिखते हैं", x: "मान"}

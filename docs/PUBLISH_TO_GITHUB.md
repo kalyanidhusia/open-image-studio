@@ -67,8 +67,8 @@ gh release create v0.1.0 --title "v0.1.0" --notes "First public release. See REA
 
 On the repo page:
 - **Settings > General > Social preview**: upload one of your best generated images.
-- Add 3-4 example images to the README (put them in `docs/assets/` and reference them). Use images
-  made with commercially licensed models, and keep each under about 500 KB.
+- The fox example is already in `docs/assets/` and the README. To add more, save them as JPG
+  (under about 500 KB) in `docs/assets/`, and use images from commercially licensed models.
 - Pin the repo on your GitHub profile.
 
 ## 5. Check it works for a stranger
@@ -83,7 +83,27 @@ cd open-image-studio && conda env create -f environment.yml
 The GitHub Actions badge under the **Actions** tab should be green. That workflow checks the Python
 syntax, the YAML configs and the notebook on every push.
 
-## 6. Later updates
+## 6. Releasing v0.2.0 (Motion module)
+
+From your local repo folder, with the new files copied in:
+
+```bash
+git checkout -b v0.2.0                 # optional: review on a branch first
+git status                             # motion/output, motion/build, motion/voices must NOT be listed
+git add -A
+git commit -m "v0.2.0: Motion module - narrated EN/HI explainer videos from R (PCA episode)"
+git checkout main && git merge v0.2.0  # if you used a branch
+git push
+git tag v0.2.0 && git push origin v0.2.0
+gh release create v0.2.0 --title "v0.2.0 - Motion" --notes-file CHANGELOG.md
+```
+
+Publishing the release triggers **Actions → motion-render**. It renders the PCA episode on GitHub's
+free runners and attaches `pca_en.mp4`, `pca_hi.mp4`, the SRTs and the covers to the release, so
+people can watch them without installing anything. You can also run it by hand from the Actions tab
+(**Run workflow**).
+
+## 7. Later updates
 
 ```bash
 git add -A

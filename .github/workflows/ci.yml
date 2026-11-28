@@ -20,7 +20,7 @@ jobs:
       - name: Install lightweight deps (conda-forge)
         run: conda install -y -c conda-forge pyyaml nbformat
       - name: Python syntax
-        run: python -m compileall -q app.py generate.py studio scripts
+        run: python -m compileall -q app.py generate.py studio scripts motion
       - name: Validate configs
         run: |
           python - <<'EOF'
@@ -37,5 +37,41 @@ jobs:
               assert "{prompt}" in v["prompt"], k
           print(f"{len(m['models'])} models, {len(s['styles'])} styles OK")
           EOF
-      - name: Validate notebook
-        run: python -c "import nbformat; nbformat.validate(nbformat.read('notebooks/quickstart.ipynb', as_version=4)); print('notebook OK')"
+      - name: Validate notebooks
+        run: |
+          python -c "
+          import nbformat
+          for p in ['notebooks/quickstart.ipynb', 'motion/notebooks/scene_playground.ipynb']:
+              nbformat.validate(nbformat.read(p, as_version=4)); print(p, 'OK')"
+      - name: Validate motion episodes
+        run: |
+          python - <<'EOF'
+          import pathlib, yaml
+          for ep_file in pathlib.Path("motion/episodes").glob("*/episode.yaml"):
+              ep = yaml.safe_load(ep_file.read_text(encoding="utf-8"))
+              langs = ep.get("languages", ["en"])
+              for sc in ep["scenes"]:
+                  assert (ep_file.parent / sc["script"]).exists(), f"{ep_file}: missing {sc['script']}"
+                  for lang in langs:
+                      assert sc["narration"].get(lang), f"{ep_file}:{sc['id']} no {lang} narration"
+                      assert lang in sc.get("text", {}), f"{ep_file}:{sc['id']} no {lang} text"
+              print(ep_file.parent.name, len(ep["scenes"]), "scenes OK")
+          EOF
+
+  r-parse:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          channels: conda-forge
+      - name: Install R
+        run: conda install -y -c conda-forge r-base
+      - name: Parse every R file
+        run: |
+          Rscript -e 'fs <- list.files("motion", pattern = "[.]R$", recursive = TRUE, full.names = TRUE);
+                      for (f in fs) { parse(f); cat("OK", f, "\n") }'

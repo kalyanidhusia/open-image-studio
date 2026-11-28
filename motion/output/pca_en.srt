@@ -1,0 +1,59 @@
+1
+00:00:00,350 --> 00:00:04,500
+Your RNA-seq table has thousands of genes for every sample.
+
+2
+00:00:04,800 --> 00:00:08,560
+Nobody can look at twenty thousand dimensions at once.
+
+3
+00:00:09,610 --> 00:00:12,990
+So pick any two genes and plot them.
+
+4
+00:00:13,290 --> 00:00:17,820
+The three cell types sit right on top of each other.
+
+5
+00:00:18,120 --> 00:00:20,730
+Two random genes hide the story.
+
+6
+00:00:21,780 --> 00:00:24,770
+PCA spins a line through the data.
+
+7
+00:00:25,070 --> 00:00:29,298
+It looks for the direction where the samples spread out
+
+8
+00:00:29,298 --> 00:00:29,990
+the most.
+
+9
+00:00:30,290 --> 00:00:32,900
+That direction is principal component one.
+
+10
+00:00:33,950 --> 00:00:37,330
+Now rotate the data onto that new axis.
+
+11
+00:00:37,630 --> 00:00:41,241
+Every sample gets a score: its position along principal
+
+12
+00:00:41,241 --> 00:00:42,160
+component one.
+
+13
+00:00:43,210 --> 00:00:48,510
+Do the same for the next best direction, and plot the two scores.
+
+14
+00:00:48,810 --> 00:00:51,420
+Suddenly, the three cell types separate.
+
+15
+00:00:51,720 --> 00:00:55,870
+PCA never saw the labels. It simply followed the variation.

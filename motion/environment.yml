@@ -1,0 +1,38 @@
+# Open Image Studio - Motion module (animated data-science explainers)
+# Separate from the image env so each stays small.
+#
+#   conda env create -f motion/environment.yml
+#   conda activate ois-motion
+#
+# Everything comes from conda-forge except Piper TTS, which is not packaged
+# on conda-forge (checked Nov 2026). It is GPL-3.0 and is only called as a
+# separate program, so it does not affect this repo's MIT license.
+
+name: ois-motion
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pyyaml
+  - ffmpeg
+  - onnxruntime        # Piper's engine, installed from conda so pip doesn't fetch it
+  # R + animation stack
+  - r-base>=4.3
+  - r-ggplot2
+  - r-gganimate
+  - r-av
+  - r-tweenr
+  - r-transformr
+  - r-ragg
+  - r-systemfonts
+  - r-textshaping
+  - r-ggrepel
+  - r-ggridges
+  - r-jsonlite
+  - r-yaml           # notebook reads episode.yaml directly
+  # notebooks (R kernel)
+  - r-irkernel
+  - jupyterlab
+  - pip
+  - pip:
+      - piper-tts      # not on conda-forge; the only pip package here

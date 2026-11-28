@@ -1,0 +1,88 @@
+# PCA in about a minute. Two full versions: English and Hindi (no mixing within a video).
+# narration: spoken, one list item per sentence (also becomes the captions)
+# text:      on-screen strings passed to the scene's R code as `txt`
+
+id: pca
+title:
+  en: "PCA in one minute"
+  hi: "एक मिनट में मुख्य घटक विश्लेषण"
+languages: [en, hi]
+# cover: ../../../outputs/2026-11-28/some-image.png   # optional intro image from the image studio
+
+scenes:
+  - id: s01_matrix
+    script: scenes/s01_matrix.R
+    narration:
+      en:
+        - "Your RNA-seq table has thousands of genes for every sample."
+        - "Nobody can look at twenty thousand dimensions at once."
+      hi:
+        - "आपकी आरएनए अनुक्रमण तालिका में हर नमूने के लिए हज़ारों जीन होते हैं।"
+        - "कोई भी बीस हज़ार आयामों को एक साथ नहीं देख सकता।"
+    text:
+      en: {title: "Too many dimensions", subtitle: "60 samples x 30 genes shown. Real data: 20,000 genes.", x: "samples", y: "genes"}
+      hi: {title: "बहुत सारे आयाम", subtitle: "यहाँ 60 नमूने और 30 जीन हैं। असली आँकड़ों में 20,000 जीन।", x: "नमूने", y: "जीन"}
+
+  - id: s02_two_genes
+    script: scenes/s02_two_genes.R
+    narration:
+      en:
+        - "So pick any two genes and plot them."
+        - "The three cell types sit right on top of each other."
+        - "Two random genes hide the story."
+      hi:
+        - "तो कोई भी दो जीन चुनिए और उनका चित्र बनाइए।"
+        - "तीनों कोशिका प्रकार एक-दूसरे के ऊपर ही पड़े रहते हैं।"
+        - "दो यादृच्छिक जीन असली कहानी छिपा लेते हैं।"
+    text:
+      en: {title: "Two random genes", subtitle: "Each dot is one sample", x: "gene X", y: "gene Y",
+           types: ["Type A", "Type B", "Type C"]}
+      hi: {title: "दो यादृच्छिक जीन", subtitle: "हर बिंदु एक नमूना है", x: "जीन क", y: "जीन ख",
+           types: ["प्रकार क", "प्रकार ख", "प्रकार ग"]}
+
+  - id: s03_spin
+    script: scenes/s03_spin.R
+    narration:
+      en:
+        - "PCA spins a line through the data."
+        - "It looks for the direction where the samples spread out the most."
+        - "That direction is principal component one."
+      hi:
+        - "मुख्य घटक विश्लेषण आँकड़ों के बीच से एक रेखा घुमाता है।"
+        - "यह वह दिशा खोजता है जिसमें नमूने सबसे ज़्यादा फैले हों।"
+        - "वही दिशा पहला मुख्य घटक कहलाती है।"
+    text:
+      en: {title: "Find the widest spread", subtitle: "Dots land on the line; their spread is the variance", spread: "spread captured: %.0f%%"}
+      hi: {title: "सबसे चौड़ा फैलाव खोजिए", subtitle: "बिंदु रेखा पर उतरते हैं; उनका फैलाव ही प्रसरण है", spread: "पकड़ा गया फैलाव: %.0f%%"}
+
+  - id: s04_rotate
+    script: scenes/s04_rotate.R
+    narration:
+      en:
+        - "Now rotate the data onto that new axis."
+        - "Every sample gets a score: its position along principal component one."
+      hi:
+        - "अब आँकड़ों को उस नई धुरी पर घुमा दीजिए।"
+        - "हर नमूने को एक अंक मिलता है: पहले मुख्य घटक पर उसकी स्थिति।"
+    text:
+      en: {title: "Rotate, then keep PC1", x: "PC1 score",
+           states: ["Original genes", "Rotated onto new axes", "Keep only PC1"]}
+      hi: {title: "घुमाइए, फिर पहला घटक रखिए", x: "पहले घटक का अंक",
+           states: ["मूल जीन", "नई धुरियों पर घुमाया गया", "केवल पहला घटक"]}
+
+  - id: s05_reveal
+    script: scenes/s05_reveal.R
+    narration:
+      en:
+        - "Do the same for the next best direction, and plot the two scores."
+        - "Suddenly, the three cell types separate."
+        - "PCA never saw the labels. It simply followed the variation."
+      hi:
+        - "अगली सबसे अच्छी दिशा के लिए भी यही कीजिए, और दोनों अंकों का चित्र बनाइए।"
+        - "अचानक, तीनों कोशिका प्रकार अलग-अलग दिखने लगते हैं।"
+        - "इस विधि को पता ही नहीं था कि कौन-सा नमूना किस प्रकार का है। इसने बस विविधता का पीछा किया।"
+    text:
+      en: {title: "PCA reveals the groups", types: ["Type A", "Type B", "Type C"],
+           states: ["Two random genes", "PC1 vs PC2"]}
+      hi: {title: "समूह सामने आ गए", types: ["प्रकार क", "प्रकार ख", "प्रकार ग"],
+           states: ["दो यादृच्छिक जीन", "पहला घटक बनाम दूसरा घटक"]}

@@ -1,0 +1,26 @@
+# Copy to config.local.yaml (git-ignored) to change voices or paths.
+#   cp motion/config.example.yaml motion/config.local.yaml
+
+voice:
+  backend: piper            # piper | command | silent
+                            # silent = no audio; timing estimated from text (good for drafts)
+
+  piper:
+    data_dir: voices        # relative to motion/; downloaded voices live here (git-ignored)
+    voices:
+      en: en_US-lessac-medium
+      hi: hi_IN-priyamvada-medium   # alternatives: hi_IN-rohan-medium, hi_IN-pratham-medium
+    # length_scale: 1.05    # >1 speaks slower
+
+  # Any other TTS, e.g. your own cloned voice (ai-twin). Placeholders:
+  #   {text_file} UTF-8 text of one sentence   {out}  wav to write   {lang} en|hi
+  command:
+    template: "conda run -n ai-twin python /path/to/ai-twin/tts.py --lang {lang} --text-file {text_file} --out {out}"
+
+timing:
+  lead_in: 0.35       # seconds of silence before each scene's first sentence
+  gap: 0.30           # between sentences
+  tail: 0.70          # after the last sentence of a scene
+  min_scene: 3.0      # shortest allowed scene
+
+rscript: Rscript      # path to Rscript if it isn't on PATH

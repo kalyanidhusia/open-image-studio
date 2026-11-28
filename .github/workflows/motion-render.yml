@@ -1,0 +1,53 @@
+# Render Motion episodes on GitHub's free CPU runners (public repos) and attach them to a Release.
+# Runs when you publish a release, or manually from the Actions tab ("Run workflow").
+
+name: motion-render
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode to render"
+        default: "pca"
+      voice:
+        description: "piper or silent"
+        default: "piper"
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Devanagari fonts
+        run: sudo apt-get update -q && sudo apt-get install -y -q fonts-noto-core
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          environment-file: motion/environment.yml
+          activate-environment: ois-motion
+      - name: Doctor
+        run: python motion/doctor.py
+      - name: Render
+        run: python motion/make_episode.py "${{ inputs.episode || 'pca' }}" --voice "${{ inputs.voice || 'piper' }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: motion-${{ inputs.episode || 'pca' }}
+          path: |
+            motion/output/*.mp4
+            motion/output/*.srt
+            motion/output/*.jpg
+            motion/output/*.episode.json
+      - name: Attach to release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" motion/output/*.mp4 motion/output/*.srt motion/output/*_cover.jpg --clobber

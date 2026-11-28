@@ -1,0 +1,205 @@
+{
+  "schema": "ois-motion/episode@1",
+  "generator": "open-image-studio motion 0.2.0",
+  "id": "pca",
+  "lang": "en",
+  "title": "PCA in one minute",
+  "voice": "silent",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 56.605,
+  "video": "pca_en.mp4",
+  "srt": "pca_en.srt",
+  "thumbnail": "pca_en_cover.jpg",
+  "cover_seconds": 0,
+  "scenes": [
+    {
+      "id": "s01_matrix",
+      "start": 0.0,
+      "end": 9.26,
+      "sentences": [
+        {
+          "text": "Your RNA-seq table has thousands of genes for every sample.",
+          "start": 0.35,
+          "end": 4.5
+        },
+        {
+          "text": "Nobody can look at twenty thousand dimensions at once.",
+          "start": 4.8,
+          "end": 8.56
+        }
+      ],
+      "segment": "build/pca/en/s01_matrix_seg.mp4",
+      "audio": "build/pca/en/s01_matrix_audio.wav"
+    },
+    {
+      "id": "s02_two_genes",
+      "start": 9.26,
+      "end": 21.43,
+      "sentences": [
+        {
+          "text": "So pick any two genes and plot them.",
+          "start": 0.35,
+          "end": 3.73
+        },
+        {
+          "text": "The three cell types sit right on top of each other.",
+          "start": 4.03,
+          "end": 8.56
+        },
+        {
+          "text": "Two random genes hide the story.",
+          "start": 8.86,
+          "end": 11.47
+        }
+      ],
+      "segment": "build/pca/en/s02_two_genes_seg.mp4",
+      "audio": "build/pca/en/s02_two_genes_audio.wav"
+    },
+    {
+      "id": "s03_spin",
+      "start": 21.43,
+      "end": 33.6,
+      "sentences": [
+        {
+          "text": "PCA spins a line through the data.",
+          "start": 0.35,
+          "end": 3.34
+        },
+        {
+          "text": "It looks for the direction where the samples spread out the most.",
+          "start": 3.64,
+          "end": 8.56
+        },
+        {
+          "text": "That direction is principal component one.",
+          "start": 8.86,
+          "end": 11.47
+        }
+      ],
+      "segment": "build/pca/en/s03_spin_seg.mp4",
+      "audio": "build/pca/en/s03_spin_audio.wav"
+    },
+    {
+      "id": "s04_rotate",
+      "start": 33.6,
+      "end": 42.86,
+      "sentences": [
+        {
+          "text": "Now rotate the data onto that new axis.",
+          "start": 0.35,
+          "end": 3.73
+        },
+        {
+          "text": "Every sample gets a score: its position along principal component one.",
+          "start": 4.03,
+          "end": 8.56
+        }
+      ],
+      "segment": "build/pca/en/s04_rotate_seg.mp4",
+      "audio": "build/pca/en/s04_rotate_audio.wav"
+    },
+    {
+      "id": "s05_reveal",
+      "start": 42.86,
+      "end": 56.57,
+      "sentences": [
+        {
+          "text": "Do the same for the next best direction, and plot the two scores.",
+          "start": 0.35,
+          "end": 5.65
+        },
+        {
+          "text": "Suddenly, the three cell types separate.",
+          "start": 5.95,
+          "end": 8.56
+        },
+        {
+          "text": "PCA never saw the labels. It simply followed the variation.",
+          "start": 8.86,
+          "end": 13.01
+        }
+      ],
+      "segment": "build/pca/en/s05_reveal_seg.mp4",
+      "audio": "build/pca/en/s05_reveal_audio.wav"
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.35,
+      "end": 4.5,
+      "text": "Your RNA-seq table has thousands of genes for every sample."
+    },
+    {
+      "start": 4.8,
+      "end": 8.56,
+      "text": "Nobody can look at twenty thousand dimensions at once."
+    },
+    {
+      "start": 9.61,
+      "end": 12.99,
+      "text": "So pick any two genes and plot them."
+    },
+    {
+      "start": 13.29,
+      "end": 17.82,
+      "text": "The three cell types sit right on top of each other."
+    },
+    {
+      "start": 18.12,
+      "end": 20.73,
+      "text": "Two random genes hide the story."
+    },
+    {
+      "start": 21.78,
+      "end": 24.77,
+      "text": "PCA spins a line through the data."
+    },
+    {
+      "start": 25.07,
+      "end": 29.298,
+      "text": "It looks for the direction where the samples spread out"
+    },
+    {
+      "start": 29.298,
+      "end": 29.99,
+      "text": "the most."
+    },
+    {
+      "start": 30.29,
+      "end": 32.9,
+      "text": "That direction is principal component one."
+    },
+    {
+      "start": 33.95,
+      "end": 37.33,
+      "text": "Now rotate the data onto that new axis."
+    },
+    {
+      "start": 37.63,
+      "end": 41.241,
+      "text": "Every sample gets a score: its position along principal"
+    },
+    {
+      "start": 41.241,
+      "end": 42.16,
+      "text": "component one."
+    },
+    {
+      "start": 43.21,
+      "end": 48.51,
+      "text": "Do the same for the next best direction, and plot the two scores."
+    },
+    {
+      "start": 48.81,
+      "end": 51.42,
+      "text": "Suddenly, the three cell types separate."
+    },
+    {
+      "start": 51.72,
+      "end": 55.87,
+      "text": "PCA never saw the labels. It simply followed the variation."
+    }
+  ]
+}

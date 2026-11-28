@@ -1,0 +1,39 @@
+# Look of every episode. Fork the repo and change this file to make it yours.
+
+name: Koshish
+tagline:
+  en: "Making dumb machines solve biological problems"
+  hi: "नासमझ मशीनों से जैविक समस्याएँ हल करवाना"
+handle: ""            # e.g. "@yourhandle" - shown under the tagline if set
+
+colors:
+  bg: "#060B18"       # background
+  fg: "#F2F5FA"       # main text
+  muted: "#9AA6BF"    # axis text, subtitles
+  grid: "#1C2640"     # grid lines
+  accent1: "#00E5FF"  # cyan
+  accent2: "#FF4D8D"  # coral
+  accent3: "#FFC857"  # amber
+  caption_bg: "#060B18"
+
+# First installed font wins. Hindi needs a Devanagari font:
+# macOS ships Kohinoor Devanagari; Windows ships Nirmala UI; Linux: fonts-noto-core.
+fonts:
+  en: ["Inter", "Helvetica Neue", "Arial", "Noto Sans", "DejaVu Sans"]
+  hi: ["Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", "Mukta", "Lohit Devanagari"]
+
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+
+# Fixed zones on the 1080x1920 frame, in pixels: [left, top, right, bottom].
+# Every piece of text is confined to its zone: it wraps, then shrinks, and only if it
+# still does not fit is it shortened with "..." (the build warns you when that happens).
+# Preview the zones on any episode with:  python motion/make_episode.py pca --show-boxes
+# Below the caption zone and right of x=950 are left empty for the app's own buttons/text.
+layout:
+  brand:   [70, 110, 950, 250]     # name + tagline
+  header:  [70, 270, 950, 560]     # scene title (max 2 lines) + subtitle (max 2 lines)
+  plot:    [50, 580, 950, 1290]    # ggplot: state label, legend, axes, panel
+  caption: [70, 1310, 950, 1530]   # narration captions (max 2 lines)

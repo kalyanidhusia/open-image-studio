@@ -35,3 +35,10 @@ flagged/
 Thumbs.db
 .vscode/
 .idea/
+
+# motion module: build products, downloaded voices, personal config
+motion/build/
+motion/voices/
+motion/config.local.yaml
+motion/notebooks/scene_preview.mp4
+scene_preview.mp4
