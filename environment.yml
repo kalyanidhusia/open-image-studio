@@ -1,0 +1,33 @@
+# Conda environment for Open Image Studio (conda-forge only, no pip).
+#
+#   conda env create -f environment.yml
+#   conda activate open-image-studio
+#
+# conda-forge picks a CUDA build of PyTorch automatically when it sees an
+# NVIDIA driver. To force it (e.g. building on a machine without a GPU):
+#   CONDA_OVERRIDE_CUDA=12.6 conda env create -f environment.yml
+# On Apple Silicon you get the MPS (Metal) build automatically.
+
+name: open-image-studio
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pytorch>=2.5
+  - diffusers>=0.36
+  - transformers>=4.51
+  - accelerate>=1.0
+  - safetensors
+  - huggingface_hub>=0.34
+  - hf-xet            # faster model downloads
+  - sentencepiece
+  - protobuf
+  - gradio>=4.44
+  - pyyaml
+  - pillow
+  - numpy
+  - psutil
+  # notebooks
+  - jupyterlab
+  - ipykernel
+  - ipywidgets

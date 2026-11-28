@@ -1,0 +1,47 @@
+# Style presets. `{prompt}` is replaced by what you type.
+# `negative` is only used by models that support negative prompts (SDXL, SD1.5, Qwen-Image).
+
+styles:
+  none:
+    prompt: "{prompt}"
+    negative: ""
+
+  photoreal:
+    prompt: "{prompt}, photorealistic, natural lighting, sharp focus, 35mm photograph, fine detail, realistic skin and textures"
+    negative: "cartoon, illustration, painting, blurry, lowres, oversaturated, plastic skin, deformed hands, watermark, text"
+
+  cinematic:
+    prompt: "{prompt}, cinematic film still, dramatic lighting, shallow depth of field, anamorphic lens, rich color grading, high detail"
+    negative: "flat lighting, amateur, blurry, lowres, watermark, text, jpeg artifacts"
+
+  portrait:
+    prompt: "{prompt}, professional portrait photography, 85mm lens, soft key light, catchlights in the eyes, bokeh background"
+    negative: "distorted face, asymmetrical eyes, extra fingers, blurry, lowres, watermark"
+
+  product:
+    prompt: "{prompt}, studio product photography, seamless background, softbox lighting, crisp reflections, commercial catalog quality"
+    negative: "clutter, dust, blurry, lowres, watermark, text, distorted logo"
+
+  illustration:
+    prompt: "{prompt}, detailed digital illustration, clean linework, vibrant harmonious colors, professional concept art"
+    negative: "photo, blurry, muddy colors, lowres, watermark"
+
+  watercolor:
+    prompt: "{prompt}, delicate watercolor painting, soft washes, visible paper texture, gentle color bleeding"
+    negative: "photo, 3d render, harsh lines, lowres, watermark"
+
+  3d-render:
+    prompt: "{prompt}, high quality 3D render, octane style, global illumination, soft shadows, physically based materials"
+    negative: "flat, 2d, sketch, lowres, noisy, watermark"
+
+  flat-icon:
+    prompt: "{prompt}, flat vector icon, minimal, bold simple shapes, limited palette, centered on plain background"
+    negative: "photo, gradient noise, texture, clutter, text, lowres"
+
+  scientific-figure:
+    prompt: "{prompt}, clean scientific illustration, textbook diagram style, white background, clear shapes, accurate proportions, muted professional palette"
+    negative: "photo, clutter, dramatic lighting, fantasy, watermark, illegible text"
+
+  poster-typography:
+    prompt: "{prompt}, bold graphic poster design, clear legible typography, strong composition, print ready"
+    negative: "misspelled text, garbled letters, blurry, lowres, watermark"

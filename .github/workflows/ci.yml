@@ -1,0 +1,41 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          python-version: "3.11"
+          channels: conda-forge
+      - name: Install lightweight deps (conda-forge)
+        run: conda install -y -c conda-forge pyyaml nbformat
+      - name: Python syntax
+        run: python -m compileall -q app.py generate.py studio scripts
+      - name: Validate configs
+        run: |
+          python - <<'EOF'
+          import yaml
+          m = yaml.safe_load(open("configs/models.yaml"))
+          s = yaml.safe_load(open("configs/styles.yaml"))
+          need = {"name","repo","pipeline_class","license","vram_gb","steps","guidance"}
+          for k, v in m["models"].items():
+              missing = need - set(v)
+              assert not missing, f"{k} missing {missing}"
+          assert m["default"] in m["models"]
+          assert "none" in s["styles"]
+          for k, v in s["styles"].items():
+              assert "{prompt}" in v["prompt"], k
+          print(f"{len(m['models'])} models, {len(s['styles'])} styles OK")
+          EOF
+      - name: Validate notebook
+        run: python -c "import nbformat; nbformat.validate(nbformat.read('notebooks/quickstart.ipynb', as_version=4)); print('notebook OK')"

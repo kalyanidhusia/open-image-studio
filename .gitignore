@@ -1,0 +1,37 @@
+# generated images (keep the folder, not the contents)
+outputs/*
+!outputs/.gitkeep
+
+# model weights / caches
+*.safetensors
+*.ckpt
+*.bin
+*.gguf
+models/
+hf-cache/
+.cache/
+
+# secrets
+.env
+*.token
+.huggingface/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# notebooks
+.ipynb_checkpoints/
+
+# gradio
+.gradio/
+flagged/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

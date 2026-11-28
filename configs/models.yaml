@@ -1,0 +1,149 @@
+# Model registry for Open Image Studio.
+# Every model here is open-weight and runs locally through Hugging Face diffusers.
+# Add your own: copy a block, change `repo`, `pipeline_class` and the defaults.
+#
+# Fields
+#   repo             Hugging Face repo id
+#   pipeline_class   diffusers class used to load it (falls back to DiffusionPipeline)
+#   license          license of the WEIGHTS (the code in this repo is MIT)
+#   commercial_use   true if the license allows commercial use of outputs
+#   gated            true if you must accept terms on Hugging Face and `hf auth login`
+#   vram_gb          approx. VRAM to keep the whole model on the GPU (offload needs far less)
+#   steps / guidance sensible defaults
+#   guidance_param   name of the guidance argument for this pipeline
+#   supports_negative  whether a negative prompt has any effect
+#   base_resolution  native resolution (aspect presets are scaled from 1024)
+#   dtype            preferred weight dtype on GPU
+#   load_kwargs      extra args for from_pretrained
+#   call_kwargs      extra args for every generation call
+
+default: z-image-turbo
+
+models:
+  z-image-turbo:
+    name: "Z-Image-Turbo (6B) - best all-rounder"
+    repo: Tongyi-MAI/Z-Image-Turbo
+    pipeline_class: ZImagePipeline
+    license: Apache-2.0
+    commercial_use: true
+    gated: false
+    params: 6B
+    vram_gb: 16
+    steps: 9
+    guidance: 0.0
+    guidance_param: guidance_scale
+    supports_negative: false
+    base_resolution: 1024
+    dtype: bfloat16
+    notes: "Photoreal, strong English + Chinese text rendering, 8-9 steps. Great default."
+
+  flux2-klein-4b:
+    name: "FLUX.2 [klein] 4B - fastest high quality"
+    repo: black-forest-labs/FLUX.2-klein-4B
+    pipeline_class: Flux2KleinPipeline
+    license: Apache-2.0
+    commercial_use: true
+    gated: false
+    params: 4B
+    vram_gb: 13
+    steps: 4
+    guidance: 1.0
+    guidance_param: guidance_scale
+    supports_negative: false
+    base_resolution: 1024
+    dtype: bfloat16
+    notes: "Sub-second on big GPUs; fits RTX 3090/4070-class cards. Needs a recent diffusers."
+
+  qwen-image:
+    name: "Qwen-Image (20B) - best text in images"
+    repo: Qwen/Qwen-Image
+    pipeline_class: QwenImagePipeline
+    license: Apache-2.0
+    commercial_use: true
+    gated: false
+    params: 20B
+    vram_gb: 42
+    steps: 30
+    guidance: 4.0
+    guidance_param: true_cfg_scale
+    supports_negative: true
+    base_resolution: 1328
+    dtype: bfloat16
+    notes: "Posters, signage, infographics with lots of text. Large: use offload on <48 GB cards."
+
+  flux1-schnell:
+    name: "FLUX.1 [schnell] (12B) - classic fast FLUX"
+    repo: black-forest-labs/FLUX.1-schnell
+    pipeline_class: FluxPipeline
+    license: Apache-2.0
+    commercial_use: true
+    gated: false
+    params: 12B
+    vram_gb: 24
+    steps: 4
+    guidance: 0.0
+    guidance_param: guidance_scale
+    supports_negative: false
+    base_resolution: 1024
+    dtype: bfloat16
+    call_kwargs:
+      max_sequence_length: 256
+    notes: "Huge LoRA ecosystem. Use model offload on 12-16 GB cards."
+
+  sdxl:
+    name: "Stable Diffusion XL 1.0 - runs on 8 GB"
+    repo: stabilityai/stable-diffusion-xl-base-1.0
+    pipeline_class: StableDiffusionXLPipeline
+    license: CreativeML-OpenRAIL++-M
+    commercial_use: true
+    gated: false
+    params: 3.5B
+    vram_gb: 8
+    steps: 30
+    guidance: 6.0
+    guidance_param: guidance_scale
+    supports_negative: true
+    base_resolution: 1024
+    dtype: float16
+    load_kwargs:
+      variant: fp16
+      use_safetensors: true
+    notes: "Mature, thousands of fine-tunes/LoRAs. Good pick for 8 GB GPUs and Apple Silicon."
+
+  sd15:
+    name: "Stable Diffusion 1.5 - low-end / CPU fallback"
+    repo: stable-diffusion-v1-5/stable-diffusion-v1-5
+    pipeline_class: StableDiffusionPipeline
+    license: CreativeML-OpenRAIL-M
+    commercial_use: true
+    gated: false
+    params: 0.9B
+    vram_gb: 4
+    steps: 30
+    guidance: 7.0
+    guidance_param: guidance_scale
+    supports_negative: true
+    base_resolution: 512
+    dtype: float16
+    load_kwargs:
+      use_safetensors: true
+    notes: "Older and lower quality, but works on 4 GB GPUs and (slowly) on CPU."
+
+  flux1-dev:
+    name: "FLUX.1 [dev] (12B) - NON-COMMERCIAL, gated"
+    repo: black-forest-labs/FLUX.1-dev
+    pipeline_class: FluxPipeline
+    license: FLUX.1-dev-Non-Commercial
+    commercial_use: false
+    gated: true
+    params: 12B
+    vram_gb: 24
+    steps: 28
+    guidance: 3.5
+    guidance_param: guidance_scale
+    supports_negative: false
+    base_resolution: 1024
+    dtype: bfloat16
+    call_kwargs:
+      max_sequence_length: 512
+    notes: "Accept terms on Hugging Face, then `hf auth login`. Personal/research use only."
